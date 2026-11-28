@@ -482,7 +482,7 @@ export const landingsMore = {
   },
   removePdfComments: {
     title: 'Remove comments from PDF',
-    metaTitle: 'Remove comments and highlights from a PDF | LeafLock PDF',
+    metaTitle: 'Remove comments from a PDF before you share it | LeafLock PDF',
     metaDescription:
       'Delete comments, sticky notes, highlights and drawings from a PDF before you share it. The removed text is dropped from the file.',
     summary: 'Delete comments, highlights, stamps and drawings from a PDF.',

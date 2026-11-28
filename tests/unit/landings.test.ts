@@ -18,6 +18,23 @@ describe('landing pages', () => {
     for (const slug of slugs) expect(taken.has(slug), `${slug} collides with a tool, page or route`).toBe(false);
   });
 
+  it('never share a <title> or meta description with a tool or another landing', () => {
+    // Two URLs with one title compete for the same query and Google folds one into the other
+    // (the 29 Nov 2026 Search Console audit found two such pairs, landing against tool).
+    const seen = new Map<string, string>();
+    const entries = [
+      ...tools.map((tool) => [`tool ${tool.id}`, en.tools[tool.id]] as const),
+      ...landings.map((landing) => [`landing ${landing.id}`, landingPage('en', landing.id)] as const),
+    ];
+    for (const [label, text] of entries) {
+      for (const [field, value] of [['metaTitle', text.metaTitle], ['metaDescription', text.metaDescription]] as const) {
+        const key = `${field}:${value}`;
+        expect(seen.get(key), `${label} repeats the ${field} of ${seen.get(key)}`).toBeUndefined();
+        seen.set(key, label);
+      }
+    }
+  });
+
   it('point at a real tool', () => {
     const toolIds = new Set<string>(tools.map((tool) => tool.id));
     for (const landing of landings) expect(toolIds.has(landing.toolId), `${landing.id} -> ${landing.toolId}`).toBe(true);
