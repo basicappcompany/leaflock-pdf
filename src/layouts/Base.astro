@@ -167,7 +167,10 @@ const chromeHeightScript = cspInlineScript(`
         (englishOnly ? ['en'] : Object.keys(locales)).map((code) => <link rel="alternate" hreflang={code} href={getAbsoluteLocaleUrl(code, path)} />)
     }
     {!keepOut && <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('en', path)} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" id="siteFavicon" />
+    {/* A raster icon beside the SVG: Google's favicon guidelines want a multiple of 48 px, and it
+        fetches /favicon.ico by default, so both exist next to the SVG that tracks the theme. */}
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" id="siteFavicon" />
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />

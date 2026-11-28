@@ -177,7 +177,7 @@ export const landings = {
   },
   deletePdfPages: {
     title: 'Delete pages from a PDF',
-    metaTitle: 'Delete pages from a PDF, privately | LeafLock PDF',
+    metaTitle: 'Delete PDF pages online without uploading | LeafLock PDF',
     metaDescription:
       'Delete unwanted pages from a PDF by clicking them or typing page numbers. It runs in your browser; nothing is uploaded.',
     summary: 'Delete the pages you do not need from a PDF.',

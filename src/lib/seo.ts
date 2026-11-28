@@ -15,7 +15,8 @@ export function organization(site: URL): JsonLd {
     '@id': new URL('/#organization', site).href,
     name: siteName,
     url: site.href,
-    logo: new URL('/favicon.svg', site).href,
+    // Raster, 512 px square: Google's logo guidelines ask for at least 112 px and a format it indexes.
+    logo: new URL('/icons/icon-512.png', site).href,
   };
 }
 
