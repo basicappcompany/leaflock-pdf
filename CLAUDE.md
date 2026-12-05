@@ -136,6 +136,7 @@ Tools with `tier: 'pro'` are free during early access and show a Pro badge. The 
 
 ## Pitfalls that cost a CI run
 
+- **Commit as the project, never as a person.** The repo-local identity is `basicappcompany <32772183+basicappcompany@users.noreply.github.com>`; check `git config user.email` before committing. Six commits of 17 November went out under a personal work identity and the history had to be rewritten and force-pushed on 5 December, which changed every commit ID from 17 November on (`docs/shipped.md`).
 - **Styles in `global.css` and `secure.css` are inlined into every page that shares them**, home page included, and the HTML budget in `tests/e2e/performance.spec.ts` counts them. Put styles only one tool needs in their own file imported by that tool (`styles/compress.css`). The budget has been raised three times for real reasons; each raise has a comment saying why.
 - **Leftover `dist-*` test builds stop `astro dev` from starting** (Vite scans every HTML file under the project, 17 November). Delete the folder after a `LEAFLOCK_OUT_DIR=dist-a` run, and stop its `astro preview` too, or a later preview on the same port serves the old build.
 - **Clamped text fails the zoom test.** `-webkit-line-clamp` hides lines but they keep their text rects, which `tests/e2e/zoomLayout.spec.ts` reads as overlap at 300-400% zoom. Let tile text wrap, and give grid rows `minmax(x, auto)`, never a fixed height.

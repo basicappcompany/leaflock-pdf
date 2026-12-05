@@ -570,6 +570,10 @@ analytics has no timing data; there is no RUM, by design, because a beacon would
 'self'`).
 - [ ] **Optional: measure on a real mid-range phone** before spending any more effort here.
 
+## 11. Old commits behind pull requests — 5 December 2026
+
+- [ ] Ask GitHub Support to purge the cached old commits (support.github.com, "Remove sensitive data"). On 5 December six commits of 17 November that carried a personal work name and email were re-authored and `main` was force-pushed, but GitHub keeps every pull request's original commits (77 records), and those cannot be rewritten by anyone else. Until the purge, someone with an old commit ID or an old pull request can still see the old author line. Nothing secret is in them: a scan of every commit found no keys.
+
 ## Running the auth and billing routes at all
 
 `pnpm dev` serves only the Astro site; Pages Functions do not run, so every `/api/*` route
