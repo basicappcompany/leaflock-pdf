@@ -16,6 +16,20 @@ Entries before 29 October 2026 are in `docs/roadmap.md` under their phase items,
 place deliberately: rewriting them would be the rework this file exists to prevent.
 
 ---
+## 5 December 2026 — Commit history re-authored; all commits use the noreply identity
+
+- **What changed:** six commits of 17 November on `main` carried a personal work name and email instead of the project identity. The history was rewritten (author and committer mapped to `basicappcompany` with the GitHub noreply address) and force-pushed; the files on `main` are byte-identical to before. Every commit from 17 November on has a new ID, so a commit hash quoted in older notes may not exist any more.
+- **Identity from now on:** the repo commits as `basicappcompany <32772183+basicappcompany@users.noreply.github.com>` (repo-local config).
+- **Not removed:** GitHub keeps the old commits behind the 77 pull request records, which nobody can rewrite; only GitHub Support can purge them (`docs/TODO.md` §11).
+- **Checked the same day:** a scan of every commit for keys, tokens, private keys and secret files found none (test fixtures only: the `whsec_` value in the webhook tests decodes to "secret-key-for-tests").
+
+---
+## 28 November 2026 — SEO audit: unique landing titles, favicon.ico, raster logo (#77)
+
+- **Found by:** the Search Console review (export empty: nothing indexed yet) and a crawl of all 156 sitemap URLs, which found no technical blocker.
+- **What shipped:** `delete-pdf-pages` and `remove-pdf-comments` had reused their tool's title; each has its own, and `landings.test.ts` fails on a repeated title or description. `/favicon.ico` was a 404: added, with a 192 px PNG icon beside the SVG. The Organization `logo` points at `icon-512.png` instead of the SVG.
+
+---
 ## 23 November 2026 — Google sign-in's state cookie documented
 
 - **What changed:** `leaflock_oauth_state` (random 32-hex code, HttpOnly, Secure, SameSite=Lax, Max-Age 600, deleted by the callback on success and on failure) was set by `functions/api/auth/google/start.ts` from the day Google sign-in shipped but listed nowhere. `cookies.md` now describes it; `claims`, `privacy` and `security` mention it where they said "two cookies".
